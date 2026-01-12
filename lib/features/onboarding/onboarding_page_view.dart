@@ -6,6 +6,7 @@ import 'package:buffalotrailslots/core/theme/app_text_styles.dart';
 import 'package:buffalotrailslots/core/theme/app_button_styles.dart';
 import 'package:buffalotrailslots/features/onboarding/models/onboarding_page_model.dart';
 import 'package:buffalotrailslots/features/onboarding/widgets/rotating_rays_widget.dart';
+import 'package:buffalotrailslots/features/onboarding/widgets/outlined_title_text.dart';
 
 /// Onboarding flow with fixed layout.
 /// TOP zone changes with fast crossfade, BOTTOM zone stays fixed.
@@ -40,6 +41,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
   OnboardingPageModel get _currentPage => widget.pages[_currentIndex];
 
   /// Builds title text, splitting "BUFFALO TRAIL SLOTS" into two lines
+  /// Uses multi-layer outlined text for thick brown outline + warm beige fill
   Widget _buildTitleText(String title) {
     final upperTitle = title.toUpperCase();
     if (upperTitle.contains('SLOTS')) {
@@ -49,25 +51,29 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            firstPart,
-            style: AppTextStyles.onboardingTitle,
+          OutlinedTitleText(
+            text: firstPart,
+            fontSize: 36,
+            letterSpacing: 2.5,
+            height: 1.1,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
-          Text(
-            'SLOTS',
-            style: AppTextStyles.onboardingTitle.copyWith(
-              fontSize: AppTextStyles.onboardingTitle.fontSize! * 0.9,
-            ),
+          OutlinedTitleText(
+            text: 'SLOTS',
+            fontSize: 36 * 0.9, // Slightly smaller
+            letterSpacing: 2.5,
+            height: 1.1,
             textAlign: TextAlign.center,
           ),
         ],
       );
     }
-    return Text(
-      upperTitle,
-      style: AppTextStyles.onboardingTitle,
+    return OutlinedTitleText(
+      text: upperTitle,
+      fontSize: 36,
+      letterSpacing: 2.5,
+      height: 1.1,
       textAlign: TextAlign.center,
     );
   }

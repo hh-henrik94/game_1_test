@@ -26,7 +26,8 @@ class AppColors {
   
   // Text colors - warm off-white / light beige (not pure white)
   static const Color onboardingTitleText = Color(0xFFF5E6D3); // Warm off-white / light beige
-  static const Color onboardingDescriptionText = Color(0xFFEAC89A); // Slightly darker warm beige
+  static const Color onboardingTitleOutline = Color(0xFF441703); // Thick brown outline color
+  static const Color onboardingDescriptionText = Color(0xFFE8D5C0); // Slightly darker warm beige
   
   // Button colors - purple gradient
   static const Color onboardingButton = Color(0xFF9D6DFF); // Deeper purple (bottom/right)
