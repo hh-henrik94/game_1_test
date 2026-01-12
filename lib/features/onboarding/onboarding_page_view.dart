@@ -62,6 +62,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
           pageModel: widget.pages[index],
           onContinue: _handleContinue,
           index: index,
+          isActive: index == _currentPage,
         );
       },
     );
