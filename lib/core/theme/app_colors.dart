@@ -23,7 +23,15 @@ class AppColors {
 
   // Onboarding specific colors (from design)
   static const Color onboardingBackground = Color(0xFF3A2A1F); // Dark brown panel
-  static const Color onboardingButton = Color(0xFF9D6DFF); // Purple button
-  static const Color onboardingButtonGradient = Color(0xFFB794F6); // Lighter purple for gradient
+  
+  // Text colors - warm off-white / light beige (not pure white)
+  static const Color onboardingTitleText = Color(0xFFF5E6D3); // Warm off-white / light beige
+  static const Color onboardingDescriptionText = Color(0xFFE8D5C0); // Slightly darker warm beige
+  
+  // Button colors - purple gradient
+  static const Color onboardingButton = Color(0xFF9D6DFF); // Deeper purple (bottom/right)
+  static const Color onboardingButtonGradient = Color(0xFFB794F6); // Lighter purple (top/left)
+  
+  // Footer text color
   static const Color onboardingFooterText = Color(0xFF8B7355); // Light brown footer text
 }

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:buffalotrailslots/core/theme/app_colors.dart';
 import 'package:buffalotrailslots/core/theme/app_sizes.dart';
 import 'package:buffalotrailslots/core/theme/app_text_styles.dart';
+import 'package:buffalotrailslots/core/theme/app_button_styles.dart';
 import 'package:buffalotrailslots/features/onboarding/models/onboarding_page_model.dart';
 import 'package:buffalotrailslots/features/onboarding/widgets/rotating_rays_widget.dart';
 
@@ -21,6 +22,41 @@ class OnboardingPageWidget extends StatelessWidget {
   final VoidCallback onContinue;
   final int index;
   final bool isActive;
+
+  /// Builds title text, splitting "BUFFALO TRAIL SLOTS" into two lines
+  Widget _buildTitleText(String title) {
+    final upperTitle = title.toUpperCase();
+    // Split into "BUFFALO TRAIL" and "SLOTS" if it contains "SLOTS"
+    if (upperTitle.contains('SLOTS')) {
+      final parts = upperTitle.split('SLOTS');
+      final firstPart = parts[0].trim();
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            firstPart,
+            style: AppTextStyles.onboardingTitle,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'SLOTS',
+            style: AppTextStyles.onboardingTitle.copyWith(
+              fontSize: AppTextStyles.onboardingTitle.fontSize! * 0.9,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      );
+    }
+    // Fallback: single line
+    return Text(
+      upperTitle,
+      style: AppTextStyles.onboardingTitle,
+      textAlign: TextAlign.center,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +164,7 @@ class OnboardingPageWidget extends StatelessWidget {
 
             // Text block and button
             Container(
-              height: 316,
+              height: 320,
               width: double.infinity,
               padding: EdgeInsets.only(
                 left: AppSizes.onboardingHorizontalPadding,
@@ -141,50 +177,27 @@ class OnboardingPageWidget extends StatelessWidget {
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Title
-                  Text(pageModel.title, style: AppTextStyles.title),
+                  // Title - bold, game-style, all caps, centered
+                  // Split "BUFFALO TRAIL SLOTS" into two lines if needed
+                  _buildTitleText(pageModel.title),
 
                   SizedBox(height: AppSizes.onboardingTextSpacing),
 
-                  // Description
-                  Text(pageModel.description, style: AppTextStyles.description),
+                  // Description - center-aligned, friendly, rounded
+                  Text(
+                    pageModel.description,
+                    style: AppTextStyles.onboardingDescription,
+                    textAlign: TextAlign.center,
+                  ),
 
-                  SizedBox(height: AppSizes.onboardingVerticalPadding),
+                  SizedBox(height: AppSizes.onboardingButtonSpacing),
 
-                  // Continue button with gradient
-                  Container(
-                    width: double.infinity,
-                    height: AppSizes.buttonHeight,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.onboardingButtonGradient,
-                          AppColors.onboardingButton,
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(
-                        AppSizes.buttonBorderRadius,
-                      ),
-                    ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: onContinue,
-                        borderRadius: BorderRadius.circular(
-                          AppSizes.buttonBorderRadius,
-                        ),
-                        child: Center(
-                          child: Text(
-                            pageModel.buttonText,
-                            style: AppTextStyles.button,
-                          ),
-                        ),
-                      ),
-                    ),
+                  // Continue button - premium game-style pill button
+                  AppButtonStyles.primary(
+                    text: pageModel.buttonText,
+                    onPressed: onContinue,
                   ),
 
                   SizedBox(height: AppSizes.paddingM),
@@ -206,10 +219,10 @@ class OnboardingPageWidget extends StatelessWidget {
                         ),
                         child: Text(
                           'Term of use',
-                          style: AppTextStyles.footerLink,
+                          style: AppTextStyles.onboardingFooter,
                         ),
                       ),
-                      Text(' | ', style: AppTextStyles.footerLink),
+                      Text(' | ', style: AppTextStyles.onboardingFooter),
                       TextButton(
                         onPressed: () {
                           // TODO: Navigate to Privacy Policy
@@ -223,10 +236,10 @@ class OnboardingPageWidget extends StatelessWidget {
                         ),
                         child: Text(
                           'Privacy Policy',
-                          style: AppTextStyles.footerLink,
+                          style: AppTextStyles.onboardingFooter,
                         ),
                       ),
-                      Text(' | ', style: AppTextStyles.footerLink),
+                      Text(' | ', style: AppTextStyles.onboardingFooter),
                       TextButton(
                         onPressed: () {
                           // TODO: Handle Restore
@@ -238,7 +251,10 @@ class OnboardingPageWidget extends StatelessWidget {
                           minimumSize: Size.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        child: Text('Restore', style: AppTextStyles.footerLink),
+                        child: Text(
+                          'Restore',
+                          style: AppTextStyles.onboardingFooter,
+                        ),
                       ),
                     ],
                   ),

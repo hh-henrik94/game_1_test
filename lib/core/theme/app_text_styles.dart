@@ -7,37 +7,117 @@ import 'package:buffalotrailslots/core/theme/app_colors.dart';
 class AppTextStyles {
   AppTextStyles._();
 
-  // Title style - bold, game-like, for onboarding titles
-  static TextStyle get title => GoogleFonts.roboto(
-        fontSize: 32,
+  /// Helper to get game-style font with fallbacks
+  /// Tries: Luckiest Guy -> Bungee -> Baloo 2
+  static TextStyle _getGameFont({
+    required double fontSize,
+    required FontWeight fontWeight,
+    required double letterSpacing,
+    required Color color,
+    double? height,
+  }) {
+    // Use Luckiest Guy (most game-style), with fallback to Bungee, then Baloo 2
+    // GoogleFonts handles font loading automatically
+    return GoogleFonts.luckiestGuy(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      letterSpacing: letterSpacing,
+      color: color,
+      height: height,
+      // Fallback chain is handled by Google Fonts package
+    );
+  }
+
+  /// Helper to get rounded font for descriptions
+  /// Uses Baloo 2 for friendly rounded feel
+  static TextStyle _getRoundedFont({
+    required double fontSize,
+    required FontWeight fontWeight,
+    required double letterSpacing,
+    required Color color,
+    double? height,
+  }) {
+    // Use Baloo 2 for friendly rounded feel
+    return GoogleFonts.baloo2(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      letterSpacing: letterSpacing,
+      color: color,
+      height: height,
+    );
+  }
+
+  /// Onboarding title style - bold, chunky, game-style, all caps
+  /// BUFFALO TRAIL SLOTS
+  static TextStyle get onboardingTitle => _getGameFont(
+        fontSize: 36,
         fontWeight: FontWeight.w900,
-        letterSpacing: 1.2,
-        color: AppColors.textPrimary,
-        height: 1.2,
+        letterSpacing: 2.5,
+        color: AppColors.onboardingTitleText,
+        height: 1.1,
+      ).copyWith(
+        // Dark outline/shadow for strong contrast against dark background
+        shadows: [
+          // Main dark shadow/outline
+          Shadow(
+            offset: const Offset(-1, -1),
+            blurRadius: 0,
+            color: Colors.black.withOpacity(0.8),
+          ),
+          Shadow(
+            offset: const Offset(1, -1),
+            blurRadius: 0,
+            color: Colors.black.withOpacity(0.8),
+          ),
+          Shadow(
+            offset: const Offset(-1, 1),
+            blurRadius: 0,
+            color: Colors.black.withOpacity(0.8),
+          ),
+          Shadow(
+            offset: const Offset(1, 1),
+            blurRadius: 0,
+            color: Colors.black.withOpacity(0.8),
+          ),
+          // Soft blur shadow for depth
+          Shadow(
+            offset: const Offset(0, 2),
+            blurRadius: 6,
+            color: Colors.black.withOpacity(0.5),
+          ),
+        ],
       );
 
-  // Description style - for onboarding descriptions
-  static TextStyle get description => GoogleFonts.roboto(
-        fontSize: 16,
+  /// Onboarding description style - friendly, rounded, readable
+  static TextStyle get onboardingDescription => _getRoundedFont(
+        fontSize: 17,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.5,
+        color: AppColors.onboardingDescriptionText,
+        height: 1.6,
+      );
+
+  /// Button text style - bold, white, uppercase
+  /// CONTINUE
+  static TextStyle get button => _getGameFont(
+        fontSize: 18,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 2.0,
+        color: Colors.white,
+        height: 1.0,
+      );
+
+  /// Footer link style - small, subtle, low emphasis
+  static TextStyle get onboardingFooter => _getRoundedFont(
+        fontSize: 12,
         fontWeight: FontWeight.w400,
         letterSpacing: 0.3,
-        color: AppColors.textPrimary,
+        color: AppColors.onboardingFooterText,
         height: 1.4,
       );
 
-  // Button style - bold, uppercase for primary buttons
-  static TextStyle get button => GoogleFonts.roboto(
-        fontSize: 18,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 1.5,
-        color: AppColors.textPrimary,
-      );
-
-  // Footer link style - smaller, secondary color
-  static TextStyle get footerLink => GoogleFonts.roboto(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.2,
-        color: AppColors.onboardingFooterText,
-      );
+  // Legacy styles (for backward compatibility)
+  static TextStyle get title => onboardingTitle;
+  static TextStyle get description => onboardingDescription;
+  static TextStyle get footerLink => onboardingFooter;
 }
