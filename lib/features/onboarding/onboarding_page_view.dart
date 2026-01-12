@@ -136,7 +136,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
         children: [
           // Background image - ORIGINAL positioning (bottom: 316)
           Positioned.fill(
-            bottom: 316,
+            bottom: 290,
             child: _currentPage.backgroundImage.image(
               key: ValueKey('bg_$_currentIndex'),
               fit: BoxFit.cover,
@@ -198,8 +198,12 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
                 top: AppSizes.onboardingVerticalPadding,
                 bottom: safeArea.bottom + AppSizes.paddingM,
               ),
-              decoration: const BoxDecoration(
+              decoration:  BoxDecoration(
                 color: AppColors.onboardingBackground,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(AppSizes.buttonBorderRadius),
+                  topRight: Radius.circular(AppSizes.buttonBorderRadius),
+                ),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
