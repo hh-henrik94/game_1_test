@@ -41,5 +41,21 @@ class OnboardingPages {
               'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
           buttonText: 'CONTINUE',
         ),
+        OnboardingPageModel(
+          backgroundImage: Assets.images.onboarding.onb3Back,
+          foregroundImage: Assets.images.onboarding.onb3,
+          title: 'BUFFALO TRAIL SLOTS',
+          description:
+              'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
+          buttonText: 'CONTINUE',
+        ),
+        OnboardingPageModel(
+          backgroundImage: Assets.images.onboarding.onb4Back,
+          foregroundImage: Assets.images.onboarding.onb4,
+          title: 'BUFFALO TRAIL SLOTS',
+          description:
+              'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
+          buttonText: 'Play',
+        ),
       ];
 }

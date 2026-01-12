@@ -11,177 +11,212 @@ class OnboardingPageWidget extends StatelessWidget {
     super.key,
     required this.pageModel,
     required this.onContinue,
+    required this.index,
   });
 
   final OnboardingPageModel pageModel;
   final VoidCallback onContinue;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
     final safeArea = MediaQuery.of(context).padding;
+     Widget widget = SizedBox();
+    switch (index) {
+      case 0:
+        widget = Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal:0,
+            ).copyWith(bottom: 0),
+            child: pageModel.foregroundImage.image(fit: BoxFit.contain),
+          ),
+        );
+        break;
+      case 1:
+        widget = Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 12.0,
+            ).copyWith(bottom: 300),
+            child: pageModel.foregroundImage.image(fit: BoxFit.contain),
+          ),
+        );
+        break;
+      case 2:
+        widget = Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 12.0,
+            ).copyWith(bottom: 350),
+            child: pageModel.foregroundImage.image(fit: BoxFit.contain),
+          ),
+        );
+        break;
+      case 3:
+        widget = Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSizes.onboardingHorizontalPadding,
+            ).copyWith(bottom: 160),
+            child: pageModel.foregroundImage.image(fit: BoxFit.contain),
+          ),
+        );
+        break;
+    }
 
     return Stack(
       children: [
         // Background image - fullscreen
         Positioned.fill(
-          child: pageModel.backgroundImage.image(
-            fit: BoxFit.cover,
-          ),
+          bottom: 316,
+          child: pageModel.backgroundImage.image(fit: BoxFit.cover),
         ),
-
+        widget,
+        // Center(
+        //   child: Padding(
+        //     padding: EdgeInsets.symmetric(
+        //       horizontal: AppSizes.onboardingHorizontalPadding,
+        //     ).copyWith(bottom: 160),
+        //     child: pageModel.foregroundImage.image(fit: BoxFit.contain),
+        //   ),
+        // ),
         // Content
-        SafeArea(
-          child: Column(
-            children: [
-              // Spacer to push content down
-              Expanded(
-                child: Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: AppSizes.onboardingHorizontalPadding,
-                    ),
-                    child: pageModel.foregroundImage.image(
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            // Spacer to push content down
+            // Expanded(
+            //   child: Center(
+            //     child: Padding(
+            //       padding: EdgeInsets.symmetric(
+            //         horizontal: AppSizes.onboardingHorizontalPadding,
+            //       ).copyWith(top: 120),
+            //       child: pageModel.foregroundImage.image(fit: BoxFit.contain),
+            //     ),
+            //   ),
+            // ),
+
+            // Text block and button
+            Container(
+              height: 316,
+              width: double.infinity,
+              padding: EdgeInsets.only(
+                left: AppSizes.onboardingHorizontalPadding,
+                right: AppSizes.onboardingHorizontalPadding,
+                top: AppSizes.onboardingVerticalPadding,
+                bottom: safeArea.bottom + AppSizes.paddingM,
               ),
+              decoration: const BoxDecoration(
+                color: AppColors.onboardingBackground,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Title
+                  Text(pageModel.title, style: AppTextStyles.title),
 
-              // Text block and button
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.only(
-                  left: AppSizes.onboardingHorizontalPadding,
-                  right: AppSizes.onboardingHorizontalPadding,
-                  top: AppSizes.onboardingVerticalPadding,
-                  bottom: safeArea.bottom + AppSizes.paddingM,
-                ),
-                decoration: const BoxDecoration(
-                  color: AppColors.onboardingBackground,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Title
-                    Text(
-                      pageModel.title,
-                      style: AppTextStyles.title,
+                  SizedBox(height: AppSizes.onboardingTextSpacing),
+
+                  // Description
+                  Text(pageModel.description, style: AppTextStyles.description),
+
+                  SizedBox(height: AppSizes.onboardingVerticalPadding),
+
+                  // Continue button with gradient
+                  Container(
+                    width: double.infinity,
+                    height: AppSizes.buttonHeight,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.onboardingButtonGradient,
+                          AppColors.onboardingButton,
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        AppSizes.buttonBorderRadius,
+                      ),
                     ),
-
-                    SizedBox(height: AppSizes.onboardingTextSpacing),
-
-                    // Description
-                    Text(
-                      pageModel.description,
-                      style: AppTextStyles.description,
-                    ),
-
-                    SizedBox(height: AppSizes.onboardingVerticalPadding),
-
-                    // Continue button with gradient
-                    Container(
-                      width: double.infinity,
-                      height: AppSizes.buttonHeight,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            AppColors.onboardingButtonGradient,
-                            AppColors.onboardingButton,
-                          ],
-                        ),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: onContinue,
                         borderRadius: BorderRadius.circular(
                           AppSizes.buttonBorderRadius,
                         ),
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: onContinue,
-                          borderRadius: BorderRadius.circular(
-                            AppSizes.buttonBorderRadius,
-                          ),
-                          child: Center(
-                            child: Text(
-                              pageModel.buttonText,
-                              style: AppTextStyles.button,
-                            ),
+                        child: Center(
+                          child: Text(
+                            pageModel.buttonText,
+                            style: AppTextStyles.button,
                           ),
                         ),
                       ),
                     ),
+                  ),
 
-                    SizedBox(height: AppSizes.paddingM),
+                  SizedBox(height: AppSizes.paddingM),
 
-                    // Footer links
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        TextButton(
-                          onPressed: () {
-                            // TODO: Navigate to Terms of Use
-                          },
-                          style: TextButton.styleFrom(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSizes.paddingS,
-                            ),
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  // Footer links
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          // TODO: Navigate to Terms of Use
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSizes.paddingS,
                           ),
-                          child: Text(
-                            'Term of use',
-                            style: AppTextStyles.footerLink,
-                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        Text(
-                          ' | ',
+                        child: Text(
+                          'Term of use',
                           style: AppTextStyles.footerLink,
                         ),
-                        TextButton(
-                          onPressed: () {
-                            // TODO: Navigate to Privacy Policy
-                          },
-                          style: TextButton.styleFrom(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSizes.paddingS,
-                            ),
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      Text(' | ', style: AppTextStyles.footerLink),
+                      TextButton(
+                        onPressed: () {
+                          // TODO: Navigate to Privacy Policy
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSizes.paddingS,
                           ),
-                          child: Text(
-                            'Privacy Policy',
-                            style: AppTextStyles.footerLink,
-                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        Text(
-                          ' | ',
+                        child: Text(
+                          'Privacy Policy',
                           style: AppTextStyles.footerLink,
                         ),
-                        TextButton(
-                          onPressed: () {
-                            // TODO: Handle Restore
-                          },
-                          style: TextButton.styleFrom(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSizes.paddingS,
-                            ),
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      Text(' | ', style: AppTextStyles.footerLink),
+                      TextButton(
+                        onPressed: () {
+                          // TODO: Handle Restore
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppSizes.paddingS,
                           ),
-                          child: Text(
-                            'Restore',
-                            style: AppTextStyles.footerLink,
-                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                        child: Text('Restore', style: AppTextStyles.footerLink),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );
