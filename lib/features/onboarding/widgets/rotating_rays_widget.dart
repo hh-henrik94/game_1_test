@@ -138,8 +138,8 @@ class RotatingRaysPainter extends CustomPainter {
     Color baseColor,
     Paint paint,
   ) {
-    // Ray width (narrower for premium look)
-    final rayWidth = _rayAngle * 0.36;
+    // Ray width (wider for more visible effect)
+    final rayWidth = _rayAngle * 0.9;
 
     // Inner radius (start slightly away from center for smoother look)
     final innerRadius = maxRadius * 0.06;
@@ -192,7 +192,7 @@ class RotatingRaysPainter extends CustomPainter {
     );
 
     // Draw a slightly wider, more transparent layer for extra softness on edges
-    final softRayWidth = rayWidth * 1.3;
+    final softRayWidth = rayWidth * 1.25;
     final softAngle1 = angle - softRayWidth / 2;
     final softAngle2 = angle + softRayWidth / 2;
 
