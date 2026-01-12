@@ -11,6 +11,28 @@
 
 import 'package:flutter/widgets.dart';
 
+class $AssetsAudioGen {
+  const $AssetsAudioGen();
+
+  /// File path: assets/audio/bg.wav
+  String get bg => 'assets/audio/bg.wav';
+
+  /// File path: assets/audio/click.wav
+  String get click => 'assets/audio/click.wav';
+
+  /// File path: assets/audio/game.wav
+  String get game => 'assets/audio/game.wav';
+
+  /// File path: assets/audio/slot.wav
+  String get slot => 'assets/audio/slot.wav';
+
+  /// File path: assets/audio/win.mp3
+  String get win => 'assets/audio/win.mp3';
+
+  /// List of all assets
+  List<String> get values => [bg, click, game, slot, win];
+}
+
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
@@ -25,6 +47,22 @@ class $AssetsImagesOnboardingGen {
   /// File path: assets/images/onboarding/beautyy.png
   AssetGenImage get beautyy =>
       const AssetGenImage('assets/images/onboarding/beautyy.png');
+
+  /// File path: assets/images/onboarding/onb1_title.png
+  AssetGenImage get onb1Title =>
+      const AssetGenImage('assets/images/onboarding/onb1_title.png');
+
+  /// File path: assets/images/onboarding/onb2_title.png
+  AssetGenImage get onb2Title =>
+      const AssetGenImage('assets/images/onboarding/onb2_title.png');
+
+  /// File path: assets/images/onboarding/onb3_title.png
+  AssetGenImage get onb3Title =>
+      const AssetGenImage('assets/images/onboarding/onb3_title.png');
+
+  /// File path: assets/images/onboarding/onb4_title.png
+  AssetGenImage get onb4Title =>
+      const AssetGenImage('assets/images/onboarding/onb4_title.png');
 
   /// File path: assets/images/onboarding/onb_1.png
   AssetGenImage get onb1 =>
@@ -61,6 +99,10 @@ class $AssetsImagesOnboardingGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     beautyy,
+    onb1Title,
+    onb2Title,
+    onb3Title,
+    onb4Title,
     onb1,
     onb1Back,
     onb2,
@@ -75,6 +117,7 @@ class $AssetsImagesOnboardingGen {
 class Assets {
   const Assets._();
 
+  static const $AssetsAudioGen audio = $AssetsAudioGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 }
 
