@@ -36,9 +36,241 @@ class $AssetsAudioGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/buffalo
+  $AssetsImagesBuffaloGen get buffalo => const $AssetsImagesBuffaloGen();
+
+  /// Directory path: assets/images/cowboy
+  $AssetsImagesCowboyGen get cowboy => const $AssetsImagesCowboyGen();
+
+  /// Directory path: assets/images/home
+  $AssetsImagesHomeGen get home => const $AssetsImagesHomeGen();
+
   /// Directory path: assets/images/onboarding
   $AssetsImagesOnboardingGen get onboarding =>
       const $AssetsImagesOnboardingGen();
+
+  /// Directory path: assets/images/prairie
+  $AssetsImagesPrairieGen get prairie => const $AssetsImagesPrairieGen();
+
+  /// Directory path: assets/images/sunset
+  $AssetsImagesSunsetGen get sunset => const $AssetsImagesSunsetGen();
+}
+
+class $AssetsImagesBuffaloGen {
+  const $AssetsImagesBuffaloGen();
+
+  /// File path: assets/images/buffalo/Frame 35.png
+  AssetGenImage get frame35 =>
+      const AssetGenImage('assets/images/buffalo/Frame 35.png');
+
+  /// File path: assets/images/buffalo/Frame 36.png
+  AssetGenImage get frame36 =>
+      const AssetGenImage('assets/images/buffalo/Frame 36.png');
+
+  /// File path: assets/images/buffalo/Frame 37.png
+  AssetGenImage get frame37 =>
+      const AssetGenImage('assets/images/buffalo/Frame 37.png');
+
+  /// File path: assets/images/buffalo/Frame 38.png
+  AssetGenImage get frame38 =>
+      const AssetGenImage('assets/images/buffalo/Frame 38.png');
+
+  /// File path: assets/images/buffalo/Frame 39.png
+  AssetGenImage get frame39 =>
+      const AssetGenImage('assets/images/buffalo/Frame 39.png');
+
+  /// File path: assets/images/buffalo/Frame 40.png
+  AssetGenImage get frame40 =>
+      const AssetGenImage('assets/images/buffalo/Frame 40.png');
+
+  /// File path: assets/images/buffalo/Frame 41.png
+  AssetGenImage get frame41 =>
+      const AssetGenImage('assets/images/buffalo/Frame 41.png');
+
+  /// File path: assets/images/buffalo/Frame 42.png
+  AssetGenImage get frame42 =>
+      const AssetGenImage('assets/images/buffalo/Frame 42.png');
+
+  /// File path: assets/images/buffalo/Frame 43.png
+  AssetGenImage get frame43 =>
+      const AssetGenImage('assets/images/buffalo/Frame 43.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    frame35,
+    frame36,
+    frame37,
+    frame38,
+    frame39,
+    frame40,
+    frame41,
+    frame42,
+    frame43,
+  ];
+}
+
+class $AssetsImagesCowboyGen {
+  const $AssetsImagesCowboyGen();
+
+  /// File path: assets/images/cowboy/Frame 44.png
+  AssetGenImage get frame44 =>
+      const AssetGenImage('assets/images/cowboy/Frame 44.png');
+
+  /// File path: assets/images/cowboy/Frame 46.png
+  AssetGenImage get frame46 =>
+      const AssetGenImage('assets/images/cowboy/Frame 46.png');
+
+  /// File path: assets/images/cowboy/Frame 49.png
+  AssetGenImage get frame49 =>
+      const AssetGenImage('assets/images/cowboy/Frame 49.png');
+
+  /// File path: assets/images/cowboy/Frame 50.png
+  AssetGenImage get frame50 =>
+      const AssetGenImage('assets/images/cowboy/Frame 50.png');
+
+  /// File path: assets/images/cowboy/Frame 51.png
+  AssetGenImage get frame51 =>
+      const AssetGenImage('assets/images/cowboy/Frame 51.png');
+
+  /// File path: assets/images/cowboy/Frame 52.png
+  AssetGenImage get frame52 =>
+      const AssetGenImage('assets/images/cowboy/Frame 52.png');
+
+  /// File path: assets/images/cowboy/Frame 53.png
+  AssetGenImage get frame53 =>
+      const AssetGenImage('assets/images/cowboy/Frame 53.png');
+
+  /// File path: assets/images/cowboy/Frame 54.png
+  AssetGenImage get frame54 =>
+      const AssetGenImage('assets/images/cowboy/Frame 54.png');
+
+  /// File path: assets/images/cowboy/Frame 55.png
+  AssetGenImage get frame55 =>
+      const AssetGenImage('assets/images/cowboy/Frame 55.png');
+
+  /// File path: assets/images/cowboy/Frame 56.png
+  AssetGenImage get frame56 =>
+      const AssetGenImage('assets/images/cowboy/Frame 56.png');
+
+  /// File path: assets/images/cowboy/Frame 57.png
+  AssetGenImage get frame57 =>
+      const AssetGenImage('assets/images/cowboy/Frame 57.png');
+
+  /// File path: assets/images/cowboy/Frame 58.png
+  AssetGenImage get frame58 =>
+      const AssetGenImage('assets/images/cowboy/Frame 58.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    frame44,
+    frame46,
+    frame49,
+    frame50,
+    frame51,
+    frame52,
+    frame53,
+    frame54,
+    frame55,
+    frame56,
+    frame57,
+    frame58,
+  ];
+}
+
+class $AssetsImagesHomeGen {
+  const $AssetsImagesHomeGen();
+
+  /// File path: assets/images/home/bg_game.png
+  AssetGenImage get bgGame =>
+      const AssetGenImage('assets/images/home/bg_game.png');
+
+  /// File path: assets/images/home/bonus.png
+  AssetGenImage get bonus =>
+      const AssetGenImage('assets/images/home/bonus.png');
+
+  /// File path: assets/images/home/bottom.jpg
+  AssetGenImage get bottom =>
+      const AssetGenImage('assets/images/home/bottom.jpg');
+
+  /// File path: assets/images/home/coin.png
+  AssetGenImage get coin => const AssetGenImage('assets/images/home/coin.png');
+
+  /// File path: assets/images/home/energy.png
+  AssetGenImage get energy =>
+      const AssetGenImage('assets/images/home/energy.png');
+
+  /// File path: assets/images/home/energy_button_un.png
+  AssetGenImage get energyButtonUn =>
+      const AssetGenImage('assets/images/home/energy_button_un.png');
+
+  /// File path: assets/images/home/energy_select.png
+  AssetGenImage get energySelect =>
+      const AssetGenImage('assets/images/home/energy_select.png');
+
+  /// File path: assets/images/home/game.png
+  AssetGenImage get game => const AssetGenImage('assets/images/home/game.png');
+
+  /// File path: assets/images/home/game_1.png
+  AssetGenImage get game1 =>
+      const AssetGenImage('assets/images/home/game_1.png');
+
+  /// File path: assets/images/home/game_2.png
+  AssetGenImage get game2 =>
+      const AssetGenImage('assets/images/home/game_2.png');
+
+  /// File path: assets/images/home/game_3.png
+  AssetGenImage get game3 =>
+      const AssetGenImage('assets/images/home/game_3.png');
+
+  /// File path: assets/images/home/game_4.png
+  AssetGenImage get game4 =>
+      const AssetGenImage('assets/images/home/game_4.png');
+
+  /// File path: assets/images/home/game_un.png
+  AssetGenImage get gameUn =>
+      const AssetGenImage('assets/images/home/game_un.png');
+
+  /// File path: assets/images/home/home_bg.png
+  AssetGenImage get homeBg =>
+      const AssetGenImage('assets/images/home/home_bg.png');
+
+  /// File path: assets/images/home/settings_select.png
+  AssetGenImage get settingsSelect =>
+      const AssetGenImage('assets/images/home/settings_select.png');
+
+  /// File path: assets/images/home/settings_un.png
+  AssetGenImage get settingsUn =>
+      const AssetGenImage('assets/images/home/settings_un.png');
+
+  /// File path: assets/images/home/shop_select.png
+  AssetGenImage get shopSelect =>
+      const AssetGenImage('assets/images/home/shop_select.png');
+
+  /// File path: assets/images/home/shop_un.png
+  AssetGenImage get shopUn =>
+      const AssetGenImage('assets/images/home/shop_un.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    bgGame,
+    bonus,
+    bottom,
+    coin,
+    energy,
+    energyButtonUn,
+    energySelect,
+    game,
+    game1,
+    game2,
+    game3,
+    game4,
+    gameUn,
+    homeBg,
+    settingsSelect,
+    settingsUn,
+    shopSelect,
+    shopUn,
+  ];
 }
 
 class $AssetsImagesOnboardingGen {
@@ -111,6 +343,127 @@ class $AssetsImagesOnboardingGen {
     onb3Back,
     onb4,
     onb4Back,
+  ];
+}
+
+class $AssetsImagesPrairieGen {
+  const $AssetsImagesPrairieGen();
+
+  /// File path: assets/images/prairie/Frame 35.png
+  AssetGenImage get frame35 =>
+      const AssetGenImage('assets/images/prairie/Frame 35.png');
+
+  /// File path: assets/images/prairie/Frame 36.png
+  AssetGenImage get frame36 =>
+      const AssetGenImage('assets/images/prairie/Frame 36.png');
+
+  /// File path: assets/images/prairie/Frame 37.png
+  AssetGenImage get frame37 =>
+      const AssetGenImage('assets/images/prairie/Frame 37.png');
+
+  /// File path: assets/images/prairie/Frame 38.png
+  AssetGenImage get frame38 =>
+      const AssetGenImage('assets/images/prairie/Frame 38.png');
+
+  /// File path: assets/images/prairie/Frame 39.png
+  AssetGenImage get frame39 =>
+      const AssetGenImage('assets/images/prairie/Frame 39.png');
+
+  /// File path: assets/images/prairie/Frame 40.png
+  AssetGenImage get frame40 =>
+      const AssetGenImage('assets/images/prairie/Frame 40.png');
+
+  /// File path: assets/images/prairie/Frame 41.png
+  AssetGenImage get frame41 =>
+      const AssetGenImage('assets/images/prairie/Frame 41.png');
+
+  /// File path: assets/images/prairie/Frame 42.png
+  AssetGenImage get frame42 =>
+      const AssetGenImage('assets/images/prairie/Frame 42.png');
+
+  /// File path: assets/images/prairie/Frame 43.png
+  AssetGenImage get frame43 =>
+      const AssetGenImage('assets/images/prairie/Frame 43.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    frame35,
+    frame36,
+    frame37,
+    frame38,
+    frame39,
+    frame40,
+    frame41,
+    frame42,
+    frame43,
+  ];
+}
+
+class $AssetsImagesSunsetGen {
+  const $AssetsImagesSunsetGen();
+
+  /// File path: assets/images/sunset/Frame 59.png
+  AssetGenImage get frame59 =>
+      const AssetGenImage('assets/images/sunset/Frame 59.png');
+
+  /// File path: assets/images/sunset/Frame 60.png
+  AssetGenImage get frame60 =>
+      const AssetGenImage('assets/images/sunset/Frame 60.png');
+
+  /// File path: assets/images/sunset/Frame 61.png
+  AssetGenImage get frame61 =>
+      const AssetGenImage('assets/images/sunset/Frame 61.png');
+
+  /// File path: assets/images/sunset/Frame 62.png
+  AssetGenImage get frame62 =>
+      const AssetGenImage('assets/images/sunset/Frame 62.png');
+
+  /// File path: assets/images/sunset/Frame 63.png
+  AssetGenImage get frame63 =>
+      const AssetGenImage('assets/images/sunset/Frame 63.png');
+
+  /// File path: assets/images/sunset/Frame 64.png
+  AssetGenImage get frame64 =>
+      const AssetGenImage('assets/images/sunset/Frame 64.png');
+
+  /// File path: assets/images/sunset/Frame 65.png
+  AssetGenImage get frame65 =>
+      const AssetGenImage('assets/images/sunset/Frame 65.png');
+
+  /// File path: assets/images/sunset/Frame 66.png
+  AssetGenImage get frame66 =>
+      const AssetGenImage('assets/images/sunset/Frame 66.png');
+
+  /// File path: assets/images/sunset/Frame 67.png
+  AssetGenImage get frame67 =>
+      const AssetGenImage('assets/images/sunset/Frame 67.png');
+
+  /// File path: assets/images/sunset/Frame 68.png
+  AssetGenImage get frame68 =>
+      const AssetGenImage('assets/images/sunset/Frame 68.png');
+
+  /// File path: assets/images/sunset/Frame 69.png
+  AssetGenImage get frame69 =>
+      const AssetGenImage('assets/images/sunset/Frame 69.png');
+
+  /// File path: assets/images/sunset/Frame 70.png
+  AssetGenImage get frame70 =>
+      const AssetGenImage('assets/images/sunset/Frame 70.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    frame59,
+    frame60,
+    frame61,
+    frame62,
+    frame63,
+    frame64,
+    frame65,
+    frame66,
+    frame67,
+    frame68,
+    frame69,
+    frame70,
   ];
 }
 
