@@ -72,6 +72,7 @@ flutter:
     - assets/images/buffalo/
     - assets/images/sunset/
     - assets/images/prairie/
+    - assets/images/others/
     - assets/audio/
   #   - images/a_dot_ham.jpeg
 

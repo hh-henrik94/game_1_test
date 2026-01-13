@@ -49,6 +49,9 @@ class $AssetsImagesGen {
   $AssetsImagesOnboardingGen get onboarding =>
       const $AssetsImagesOnboardingGen();
 
+  /// Directory path: assets/images/others
+  $AssetsImagesOthersGen get others => const $AssetsImagesOthersGen();
+
   /// Directory path: assets/images/prairie
   $AssetsImagesPrairieGen get prairie => const $AssetsImagesPrairieGen();
 
@@ -343,6 +346,89 @@ class $AssetsImagesOnboardingGen {
     onb3Back,
     onb4,
     onb4Back,
+  ];
+}
+
+class $AssetsImagesOthersGen {
+  const $AssetsImagesOthersGen();
+
+  /// File path: assets/images/others/bg_play.png
+  AssetGenImage get bgPlay =>
+      const AssetGenImage('assets/images/others/bg_play.png');
+
+  /// File path: assets/images/others/big_win.png
+  AssetGenImage get bigWin =>
+      const AssetGenImage('assets/images/others/big_win.png');
+
+  /// File path: assets/images/others/buffalo_ramka.png
+  AssetGenImage get buffaloRamka =>
+      const AssetGenImage('assets/images/others/buffalo_ramka.png');
+
+  /// File path: assets/images/others/cowboy’s_ramka.png
+  AssetGenImage get cowboySRamka =>
+      const AssetGenImage('assets/images/others/cowboy’s_ramka.png');
+
+  /// File path: assets/images/others/free_spin.png
+  AssetGenImage get freeSpin =>
+      const AssetGenImage('assets/images/others/free_spin.png');
+
+  /// File path: assets/images/others/jackpot.png
+  AssetGenImage get jackpot =>
+      const AssetGenImage('assets/images/others/jackpot.png');
+
+  /// File path: assets/images/others/level_map.png
+  AssetGenImage get levelMap =>
+      const AssetGenImage('assets/images/others/level_map.png');
+
+  /// File path: assets/images/others/play.png
+  AssetGenImage get play =>
+      const AssetGenImage('assets/images/others/play.png');
+
+  /// File path: assets/images/others/prairie_ramka.png
+  AssetGenImage get prairieRamka =>
+      const AssetGenImage('assets/images/others/prairie_ramka.png');
+
+  /// File path: assets/images/others/reload.png
+  AssetGenImage get reload =>
+      const AssetGenImage('assets/images/others/reload.png');
+
+  /// File path: assets/images/others/settings.png
+  AssetGenImage get settings =>
+      const AssetGenImage('assets/images/others/settings.png');
+
+  /// File path: assets/images/others/shop.png
+  AssetGenImage get shop =>
+      const AssetGenImage('assets/images/others/shop.png');
+
+  /// File path: assets/images/others/sunset_left.png
+  AssetGenImage get sunsetLeft =>
+      const AssetGenImage('assets/images/others/sunset_left.png');
+
+  /// File path: assets/images/others/sunset_right.png
+  AssetGenImage get sunsetRight =>
+      const AssetGenImage('assets/images/others/sunset_right.png');
+
+  /// File path: assets/images/others/suset_ramka.png
+  AssetGenImage get susetRamka =>
+      const AssetGenImage('assets/images/others/suset_ramka.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    bgPlay,
+    bigWin,
+    buffaloRamka,
+    cowboySRamka,
+    freeSpin,
+    jackpot,
+    levelMap,
+    play,
+    prairieRamka,
+    reload,
+    settings,
+    shop,
+    sunsetLeft,
+    sunsetRight,
+    susetRamka,
   ];
 }
 
