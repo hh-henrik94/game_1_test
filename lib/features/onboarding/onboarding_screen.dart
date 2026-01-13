@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:buffalotrailslots/core/audio/app_audio_service.dart';
+import 'package:buffalotrailslots/core/storage/app_storage_service.dart';
+import 'package:buffalotrailslots/features/home/home_page.dart';
 import 'package:buffalotrailslots/features/onboarding/models/onboarding_page_model.dart';
 import 'package:buffalotrailslots/features/onboarding/onboarding_page_view.dart';
 import 'package:buffalotrailslots/features/onboarding/flame/onboarding_flame_layer.dart';
@@ -61,11 +63,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     await AppAudioService.instance.stop();
   }
 
-  void _handleOnboardingComplete() {
+  Future<void> _handleOnboardingComplete() async {
     // Stop audio when onboarding is finished
     AppAudioService.instance.stop();
-    // TODO: Navigate to main app flow
-    debugPrint('Onboarding complete - navigate to main app');
+
+    // Save onboarding completion flag
+    await AppStorageService.setOnboardingCompleted(true);
+
+    // Navigate to HomePage and remove onboarding from back stack
+    if (mounted) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const HomePage(),
+        ),
+      );
+    }
   }
 
   @override
