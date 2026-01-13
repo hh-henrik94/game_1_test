@@ -4,6 +4,7 @@ import 'package:buffalotrailslots/core/theme/app_colors.dart';
 import 'package:buffalotrailslots/core/theme/app_sizes.dart';
 import 'package:buffalotrailslots/core/theme/app_text_styles.dart';
 import 'package:buffalotrailslots/core/theme/app_button_styles.dart';
+import 'package:buffalotrailslots/gen/assets.gen.dart';
 import 'package:buffalotrailslots/features/onboarding/models/onboarding_page_model.dart';
 import 'package:buffalotrailslots/features/onboarding/widgets/rotating_rays_widget.dart';
 
@@ -23,38 +24,26 @@ class OnboardingPageWidget extends StatelessWidget {
   final int index;
   final bool isActive;
 
-  /// Builds title text, splitting "BUFFALO TRAIL SLOTS" into two lines
-  Widget _buildTitleText(String title) {
-    final upperTitle = title.toUpperCase();
-    // Split into "BUFFALO TRAIL" and "SLOTS" if it contains "SLOTS"
-    if (upperTitle.contains('SLOTS')) {
-      final parts = upperTitle.split('SLOTS');
-      final firstPart = parts[0].trim();
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            firstPart,
-            style: AppTextStyles.onboardingTitle,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'SLOTS',
-            style: AppTextStyles.onboardingTitle.copyWith(
-              fontSize: AppTextStyles.onboardingTitle.fontSize! * 0.9,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      );
-    }
-    // Fallback: single line
-    return Text(
-      upperTitle,
-      style: AppTextStyles.onboardingTitle,
-      textAlign: TextAlign.center,
+  /// Builds title image widget.
+  /// Uses PNG title assets with crisp rendering and responsive sizing.
+  Widget _buildTitleImage(BuildContext context, AssetGenImage titleImage) {
+    final screenSize = MediaQuery.of(context).size;
+    // Responsive width: min(screenWidth * 0.82, maxWidthLimit)
+    // Using 400 as max width limit for larger screens
+    final maxWidth = math.min(screenSize.width * 0.82, 400.0);
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: maxWidth,
+        ),
+        child: titleImage.image(
+          filterQuality: FilterQuality.high, // Crisp, no blur
+          fit: BoxFit.contain, // Preserve aspect ratio, never stretch
+          alignment: Alignment.center,
+          semanticLabel: 'Onboarding title',
+        ),
+      ),
     );
   }
 
@@ -179,9 +168,8 @@ class OnboardingPageWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Title - bold, game-style, all caps, centered
-                  // Split "BUFFALO TRAIL SLOTS" into two lines if needed
-                  _buildTitleText(pageModel.title),
+                  // Title image - crisp PNG rendering
+                  _buildTitleImage(context, pageModel.titleImage),
 
                   SizedBox(height: AppSizes.onboardingTextSpacing),
 

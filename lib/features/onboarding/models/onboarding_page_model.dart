@@ -6,14 +6,14 @@ class OnboardingPageModel {
   const OnboardingPageModel({
     required this.backgroundImage,
     required this.foregroundImage,
-    required this.title,
+    required this.titleImage,
     required this.description,
     this.buttonText = 'CONTINUE',
   });
 
   final AssetGenImage backgroundImage;
   final AssetGenImage foregroundImage;
-  final String title;
+  final AssetGenImage titleImage;
   final String description;
   final String buttonText;
 }
@@ -27,34 +27,36 @@ class OnboardingPages {
         OnboardingPageModel(
           backgroundImage: Assets.images.onboarding.onb1Back,
           foregroundImage: Assets.images.onboarding.onb1,
-          title: 'BUFFALO TRAIL SLOTS',
+          titleImage: Assets.images.onboarding.onb1Title,
           description:
-              'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
+              'Ride across the wild prairies, spin the reels,\nand chase massive buffalo jackpots!',
           buttonText: 'CONTINUE',
         ),
-        // Page 2 - Template (copy of page 1 for now)
+        // Page 2
         OnboardingPageModel(
           backgroundImage: Assets.images.onboarding.onb2Back,
           foregroundImage: Assets.images.onboarding.onb2,
-          title: 'BUFFALO TRAIL SLOTS',
+          titleImage: Assets.images.onboarding.onb2Title,
           description:
-              'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
+              'Place your bets, follow the tracks, and let\nthe buffalo herd guide you to big wins',
           buttonText: 'CONTINUE',
         ),
+        // Page 3
         OnboardingPageModel(
           backgroundImage: Assets.images.onboarding.onb3Back,
           foregroundImage: Assets.images.onboarding.onb3,
-          title: 'BUFFALO TRAIL SLOTS',
+          titleImage: Assets.images.onboarding.onb3Title,
           description:
-              'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
+              'Thousands of gamers are already having\nfun with our games',
           buttonText: 'CONTINUE',
         ),
+        // Page 4
         OnboardingPageModel(
           backgroundImage: Assets.images.onboarding.onb4Back,
           foregroundImage: Assets.images.onboarding.onb4,
-          title: 'BUFFALO TRAIL SLOTS',
+          titleImage: Assets.images.onboarding.onb4Title,
           description:
-              'Ride across the wild prairies, spin the reels, and chase massive buffalo jackpots!',
+              'Collect free coins, reach new levels and win\nhuge jackpots every day',
           buttonText: 'Play',
         ),
       ];

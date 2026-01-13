@@ -16,14 +16,14 @@ class AppSizes {
   static const double radiusXL = 24.0;
 
   // Button
-  static const double buttonHeight = 58.0; // 56-60 range, using 58
+  static const double buttonHeight = 70.0; // 56-60 range, using 58
   static const double buttonBorderRadius = 29.0; // Pill shape (half of height)
-  static const double onboardingButtonBorderRadius = 29.0; // Very large radius for pill shape
+  static const double onboardingButtonBorderRadius = 16.0; // Very large radius for pill shape
 
   // Onboarding specific
   static const double onboardingHorizontalPadding = 24.0;
   static const double onboardingVerticalPadding = 24.0;
   static const double onboardingButtonPadding = 20.0;
   static const double onboardingTextSpacing = 8.0; // Increased spacing between title and description
-  static const double onboardingButtonSpacing = 12.0; // Spacing before button
+  static const double onboardingButtonSpacing = 24.0; // Spacing before button
 }

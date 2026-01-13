@@ -4,9 +4,9 @@ import 'package:buffalotrailslots/core/theme/app_colors.dart';
 import 'package:buffalotrailslots/core/theme/app_sizes.dart';
 import 'package:buffalotrailslots/core/theme/app_text_styles.dart';
 import 'package:buffalotrailslots/core/theme/app_button_styles.dart';
+import 'package:buffalotrailslots/gen/assets.gen.dart';
 import 'package:buffalotrailslots/features/onboarding/models/onboarding_page_model.dart';
 import 'package:buffalotrailslots/features/onboarding/widgets/rotating_rays_widget.dart';
-import 'package:buffalotrailslots/features/onboarding/widgets/outlined_title_text.dart';
 
 /// Onboarding flow with fixed layout.
 /// TOP zone changes with fast crossfade, BOTTOM zone stays fixed.
@@ -40,41 +40,26 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
 
   OnboardingPageModel get _currentPage => widget.pages[_currentIndex];
 
-  /// Builds title text, splitting "BUFFALO TRAIL SLOTS" into two lines
-  /// Uses multi-layer outlined text for thick brown outline + warm beige fill
-  Widget _buildTitleText(String title) {
-    final upperTitle = title.toUpperCase();
-    if (upperTitle.contains('SLOTS')) {
-      final parts = upperTitle.split('SLOTS');
-      final firstPart = parts[0].trim();
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          OutlinedTitleText(
-            text: firstPart,
-            fontSize: 36,
-            letterSpacing: 2.5,
-            height: 1.1,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 4),
-          OutlinedTitleText(
-            text: 'SLOTS',
-            fontSize: 36 * 0.9, // Slightly smaller
-            letterSpacing: 2.5,
-            height: 1.1,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      );
-    }
-    return OutlinedTitleText(
-      text: upperTitle,
-      fontSize: 36,
-      letterSpacing: 2.5,
-      height: 1.1,
-      textAlign: TextAlign.center,
+  /// Builds title image widget.
+  /// Uses PNG title assets with crisp rendering and responsive sizing.
+  Widget _buildTitleImage(AssetGenImage titleImage) {
+    final screenSize = MediaQuery.of(context).size;
+    // Responsive width: min(screenWidth * 0.82, maxWidthLimit)
+    // Using 400 as max width limit for larger screens
+    final maxWidth = math.min(screenSize.width * 0.82, 400.0);
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: maxWidth,
+        ),
+        child: titleImage.image(
+          filterQuality: FilterQuality.high, // Crisp, no blur
+          fit: BoxFit.contain, // Preserve aspect ratio, never stretch
+          alignment: Alignment.center,
+          semanticLabel: 'Onboarding title',
+        ),
+      ),
     );
   }
 
@@ -196,13 +181,13 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
           children: [
             // Text block and button - ORIGINAL structure
             Container(
-              height: 320, // ORIGINAL height
+              height: 330, // ORIGINAL height
               width: double.infinity,
               padding: EdgeInsets.only(
                 left: AppSizes.onboardingHorizontalPadding,
                 right: AppSizes.onboardingHorizontalPadding,
                 top: AppSizes.onboardingVerticalPadding,
-                bottom: safeArea.bottom + AppSizes.paddingM,
+                bottom:  AppSizes.paddingM,
               ),
               decoration:  BoxDecoration(
                 color: AppColors.onboardingBackground,
@@ -215,8 +200,8 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Title - updates instantly (no animation)
-                  _buildTitleText(_currentPage.title),
+                  // Title image - updates instantly (no animation)
+                  _buildTitleImage(_currentPage.titleImage),
 
                   SizedBox(height: AppSizes.onboardingTextSpacing),
 

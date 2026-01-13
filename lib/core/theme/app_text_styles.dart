@@ -18,7 +18,7 @@ class AppTextStyles {
   }) {
     // Use Luckiest Guy (most game-style), with fallback to Bungee, then Baloo 2
     // GoogleFonts handles font loading automatically
-    return GoogleFonts.luckiestGuy(
+    return GoogleFonts.bungee(
       fontSize: fontSize,
       fontWeight: fontWeight,
       letterSpacing: letterSpacing,
@@ -31,6 +31,22 @@ class AppTextStyles {
   /// Helper to get rounded font for descriptions
   /// Uses Baloo 2 for friendly rounded feel
   static TextStyle _getRoundedFont({
+    required double fontSize,
+    required FontWeight fontWeight,
+    required double letterSpacing,
+    required Color color,
+    double? height,
+  }) {
+    // Use Baloo 2 for friendly rounded feel
+    return GoogleFonts.montserrat(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      letterSpacing: letterSpacing,
+      color: color,
+      height: height,
+    );
+  }
+  static TextStyle _getRoundedPrivacyFont({
     required double fontSize,
     required FontWeight fontWeight,
     required double letterSpacing,
@@ -92,26 +108,26 @@ class AppTextStyles {
   static TextStyle get onboardingDescription => _getRoundedFont(
         fontSize: 17,
         fontWeight: FontWeight.w500,
-        letterSpacing: 0.5,
+        letterSpacing: -0.43,
         color: AppColors.onboardingDescriptionText,
-        height: 1.6,
+        // height: 1.6,
       );
 
   /// Button text style - bold, white, uppercase
   /// CONTINUE
   static TextStyle get button => _getGameFont(
-        fontSize: 18,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 2.0,
+        fontSize: 36,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.38,
         color: Colors.white,
-        height: 1.0,
+        // height: 1.0,
       );
 
   /// Footer link style - small, subtle, low emphasis
-  static TextStyle get onboardingFooter => _getRoundedFont(
+  static TextStyle get onboardingFooter => _getRoundedPrivacyFont(
         fontSize: 12,
         fontWeight: FontWeight.w400,
-        letterSpacing: 0.3,
+        letterSpacing: 0.06,
         color: AppColors.onboardingFooterText,
         height: 1.4,
       );
